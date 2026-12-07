@@ -7,11 +7,11 @@ const norm=x=>Array.isArray(x)?x.map(norm):x&&typeof x==='object'?Object.fromEnt
 const eq=(a,b)=>JSON.stringify(norm(a))===JSON.stringify(norm(b));
 const fields={accounts:'id',transactions:'id',holdings:'id',targets:'symbol',budgets:'category',goals:'id'};
 function merge(base,local,remote){let out=clone(remote),conflicts=[];const choose=(b,l,r,label)=>{if(eq(l,r))return l;if(eq(l,b))return r;if(eq(r,b))return l;conflicts.push(label);return r;};for(const [f,k] of Object.entries(fields)){let bm=new Map(base[f].map(x=>[x[k],x])),lm=new Map(local[f].map(x=>[x[k],x])),rm=new Map(remote[f].map(x=>[x[k],x]));out[f]=[...new Set([...rm.keys(),...lm.keys(),...bm.keys()])].map(id=>choose(bm.get(id),lm.get(id),rm.get(id),f+' / '+id)).filter(x=>x!==undefined);}
-for(const f of ['plan','demo','categories','rules','autoRules'])out[f]=choose(base[f],local[f],remote[f],f);
+for(const f of ['plan','demo','categories','rules','autoRules','assetGroups'])out[f]=choose(base[f],local[f],remote[f],f);
 // Same-day concurrent trades in the same symbol can change average-cost order.
 const bm=new Map(base.transactions.map(t=>[t.id,t]));const changes=s=>s.transactions.filter(t=>!eq(t,bm.get(t.id))&&['buy','sell','asset_transfer','price'].includes(t.type));const touched=new Set(changes(local).map(t=>t.date+'|'+t.symbol)),localById=new Map(local.transactions.map(t=>[t.id,t]));if(changes(remote).some(t=>touched.has(t.date+'|'+t.symbol)&&!eq(t,localById.get(t.id))))conflicts.push('Concurrent same-day investment trades');
 if(conflicts.length)throw Error('Sync conflict: '+conflicts.slice(0,3).join('; ')+'. Both copies retained; do not reset either device.');delete out.lastImport;return out;}
-const clean=s=>{let x=clone(s);delete x.lastImport;delete x._folioSync;return x;};
+const clean=s=>{let x=clone(s);delete x.lastImport;delete x._folioSync;delete x._folioMarket;return x;};
 async function derive(phrase,salt){const m=await crypto.subtle.importKey('raw',enc.encode(phrase),'PBKDF2',false,['deriveBits']);return b64(await crypto.subtle.deriveBits({name:'PBKDF2',salt:bytes(salt),iterations:600000,hash:'SHA-256'},m,256));}
 async function cryptKey(raw){return crypto.subtle.importKey('raw',bytes(raw),{name:'AES-GCM'},false,['encrypt','decrypt']);}
 function aad(uid,rev,salt){return enc.encode('folio-sync-v1|'+uid+'|'+rev+'|'+salt);}
