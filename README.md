@@ -1,1 +1,12 @@
-# folio-app
+# Folio 5.4 — Daily price history
+
+Deploy these files at the root of the existing public GitHub Pages application repository. Keep financial records in the separate encrypted private vault. Update both devices before using daily snapshots.
+
+Daily quotes are stored as zero-cash price events; the original trades remain untouched. An automatic attempt runs once per local day while Folio is unlocked, online and visible (on opening/foreground and periodic checks). Manual refresh is available with a 60-second cooldown. Finnhub stock quotes use the reported US market date; Coinbase spot quotes use the local capture date. Quotes are observations, not guaranteed official closing prices. Missing dates, unsupported assets and days the app is closed are not backfilled. No additional API is required.
+
+V5.4.1: Investments > Price history > Export daily asset history (JSON). Missing quotes are null; ANT is manual-only to avoid an unrelated symbol match.
+
+V5.5: Loans & receivables tracks loans via virtual balance-sheet accounts. Existing records and historical price tracking remain compatible. Use More > Loans & receivables > Apply reconciliation to select the private reconciliation patch on your device. The patch refuses changed/missing original records, checks unchanged existing account balances and investment holdings, and is a no-op after successful application. Back up and synchronize before applying; update both devices and apply on only one. Never put the patch or any transaction JSON in the public app repository.
+Confirmed reimbursements offset spending; own-money deposits and verification movements are excluded from operating income/spending. Unlinked loan repayments are excluded from operating income/spending and flagged rather than assigned invented loan balances.
+
+V5.6 category migration compatibility: deploy app files only. For a vault matching the reconciled V5.5 database, use More > Loans & receivables > Apply reconciliation with Folio_Category_Migration_Patch.json. For a vault matching the original pre-V5.5 database, use Folio_Category_Migration_From_Pre55_Patch.json instead. Back up and sync before applying, and apply once on one device. The migration guards original IDs, balances and holdings; it preserves separate posting dates and stores classification metadata in the encrypted vault. Legacy auto-categorization rules are disabled and retained as preMigrationRules for review; budgets are mapped by broad category. The transaction interface uses main categories; detailed subcategories and tags are stored as metadata, not yet editable via the interface. Never upload private financial JSON/CSV or patches to the public app repository.
