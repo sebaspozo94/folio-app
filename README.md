@@ -33,3 +33,9 @@ Simplified (default) and Detailed views on Home, Budget and Analytics. Eight exp
 
 ## V5.16 — Monthly expense timeline
 More → Analytics → Monthly expense timeline. Select the main expense category and optional detailed subcategory. The chart uses monthly net spending, with zero months and negative recoveries retained. The Analytics owner and date filters also apply; boundary months may be partial. Expand Monthly values to see exact values and open matching transactions, or Compare monthly category totals for a month-by-month table. No ledger or vault migration is needed.
+
+## V5.17 — Compact category breakdown
+One ring and one expandable category list in Home, Budget and Analytics. Budget limits, filters, monthly timeline and all stored classifications are unchanged. The ring represents positive category amounts; the total includes reimbursements.
+
+## 5.18 refined subcategories
+Groceries & Household and Transportation are subdivided for all reports, activity filters and new transaction entry. Historical combined labels are interpreted from merchant descriptions and original Gas classifications, not overwritten. Unknown purchases remain Mixed / Unspecified; other transport stays Other Transportation. Edit a transaction to explicitly set its subcategory. Family support given and received are distinct. Existing combined grocery/transport budget caps retain their original coverage and nest any newly configured subcategory limits. No database migration is needed.
