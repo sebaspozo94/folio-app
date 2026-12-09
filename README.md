@@ -1,4 +1,13 @@
-# Folio 7.0 — Financial accuracy & data integrity
+# Folio 7.2 — Independent transfer posting dates
+
+## V7.1 update
+- Active assets are symbols with at least one open position in the current ledger, using the existing dust tolerance. Partial sales and holdings across multiple accounts remain active; repurchases reactivate the symbol.
+- The latest saved prices screen and its selector show active symbols only, with the latest saved market or trade observation. Market refreshes and new manual prices from that screen are limited to active symbols.
+- Closed assets stay in the ledger and historical price/performance data, including full portable exports. No records are removed or moved, and no vault or synchronization migration is required. No watchlist has been added.
+- The historical asset detail screen remains accessible through investment performance.
+- Test: `node tests/active-prices.cjs /path/to/database.json`.
+
+## V7.0 — Financial accuracy & data integrity
 
 ## Upgrade an existing installation
 1. Export an encrypted backup and finish synchronization in the current app.
@@ -47,3 +56,13 @@ node tests/reconciliation.cjs /private/path/to/audited-database.json
 node tests/render-smoke.cjs /private/path/to/audited-database.json
 ```
 The test suite exercises the actual ledger and exchange engine: independent account cash arithmetic, period attribution, category/metadata preservation, reimport idempotence, matching source IDs, gzip byte equality, and valuation cutoffs. The optional audited file enables full database tests. The render smoke test checks generated React element trees, not real browser layout. Test output may contain private financial figures; do not publish it or your JSON database. All 14 reconciliation tests and seven element-tree checks passed against the December 8 audited export. Browser navigation was blocked in the test environment; live synchronization, real Safari/iPhone layout, and encrypted backup recovery still need device-level verification. No live database or repository was modified.
+
+
+## V7.2 — Independent cash transfer posting dates
+
+- A cash transfer is still one transaction. `date` is the source account withdrawal/posting date; optional `destinationDate` is the receiving account posting date. Omitted receipt dates default to the source date, so all existing transfers continue to work without migration. Either account may post first.
+- Edit an existing transfer to set the second date. The transfer is never recorded as income or expense. Account balances and account-specific activity use their own posting dates; consolidated net worth includes a signed clearing adjustment during the gap. A positive adjustment represents money sent but not received; a negative adjustment offsets early credit. This is a calculated adjustment, not a bank account or extra transaction.
+- This also works across month and year boundaries. The actual cash movement report, investment funding totals, portable JSON and CSV exports/imports support both dates. Investment asset transfers (units rather than cash) are unchanged.
+- Dates must be actual posting dates, not future estimated dates. An unknown or pending receipt date is not supported yet; blank means same day. Update all devices to V7.2 before editing transfers with separate dates. Vault and sync code are unchanged; older clients do not calculate dual dates correctly.
+- Coinbase example: edit the existing $1,000 OnePay-to-Coinbase transfer, keep source date 2026-11-16 and set receipt date to 2026-11-14. Do not create another transfer. On the audited data this corrects the November 14 Coinbase Crypto balance from -$723.19 to $276.81 without changing either the source balance or household net worth on that day. The app does not silently modify existing transfers or infer receipt dates from notes.
+- Regression checks: `node tests/transfer-dates.cjs [path-to-audited-json]`; `node tests/reconciliation.cjs [path-to-audited-json]`; `node tests/active-prices.cjs [path-to-audited-json]`; `node tests/render-smoke.cjs [path-to-audited-json]`. 39 total checks passed against the audited December 8 database and synthetic cases. These are calculation and element-tree tests, not live mobile or GitHub sync tests.
