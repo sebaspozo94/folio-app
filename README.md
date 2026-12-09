@@ -1,4 +1,4 @@
-# Folio 7.2 — Independent transfer posting dates
+# Folio 7.5 — Compact navigation and collapsed accounts
 
 ## V7.1 update
 - Active assets are symbols with at least one open position in the current ledger, using the existing dust tolerance. Partial sales and holdings across multiple accounts remain active; repurchases reactivate the symbol.
@@ -66,3 +66,18 @@ The test suite exercises the actual ledger and exchange engine: independent acco
 - Dates must be actual posting dates, not future estimated dates. An unknown or pending receipt date is not supported yet; blank means same day. Update all devices to V7.2 before editing transfers with separate dates. Vault and sync code are unchanged; older clients do not calculate dual dates correctly.
 - Coinbase example: edit the existing $1,000 OnePay-to-Coinbase transfer, keep source date 2026-11-16 and set receipt date to 2026-11-14. Do not create another transfer. On the audited data this corrects the November 14 Coinbase Crypto balance from -$723.19 to $276.81 without changing either the source balance or household net worth on that day. The app does not silently modify existing transfers or infer receipt dates from notes.
 - Regression checks: `node tests/transfer-dates.cjs [path-to-audited-json]`; `node tests/reconciliation.cjs [path-to-audited-json]`; `node tests/active-prices.cjs [path-to-audited-json]`; `node tests/render-smoke.cjs [path-to-audited-json]`. 39 total checks passed against the audited December 8 database and synthetic cases. These are calculation and element-tree tests, not live mobile or GitHub sync tests.
+
+## V7.3 — More navigation
+- More (three dots) is the sixth and final navigation item, opening the existing settings screen. All five existing tabs remain directly accessible. The top Settings shortcut is removed; + Add is unchanged.
+- Mobile navigation uses six equal-width columns. Settings and its subpages retain the active More indicator.
+- Only navigation, version labels, responsive column count and service-worker cache version changed. No database migration or reimport is needed. V7.2 independent transfer dates remain supported.
+- Navigation regression: `node tests/navigation.cjs`.
+
+## V7.4 — Icon-only Settings
+- The last navigation item is now three vertical dots without a text label. It opens Settings and retains an accessible Settings name. No ledger, vault, or synchronization changes.
+
+## V7.5 — Compact navigation and collapsed accounts
+- The icon-only Settings slot is 44 CSS pixels wide on mobile, reserving the remaining space for the five labeled tabs. Side padding and inter-tab gaps are reduced; all labels remain visible, including Accounts.
+- Accounts opens with every account group collapsed, showing group totals. Tap a group heading to expand or collapse it. Leaving and returning to Accounts resets the groups to collapsed.
+- This is a presentation-only update; no database migration or reimport is required.
+- Validation: navigation and all four account-group element-tree checks passed. Chromium CSS fixture checks passed at 320, 360, 375, 390 and 430 CSS pixels with no label overflow; this is not a live iPhone test. All 10 transfer-date tests passed on the original audited export; reconciliation, active-price and renderer tests passed on the corrected full database. The corrected database already contains the Coinbase adjustment, so the before/after transfer regression requires the original pre-correction export.
