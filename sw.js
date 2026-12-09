@@ -1,4 +1,4 @@
-const CACHE='folio-private-ledger-v5-14-budget-loans-icon';
+const CACHE='folio-private-ledger-v5-16-monthly-expenses';
 const ASSETS=['./','./index.html','./vault.js','./sync.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-192-v514.png','./icon-512-v514.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(x=>new Request(x,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('folio-private-ledger-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
