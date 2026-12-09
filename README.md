@@ -1,4 +1,4 @@
-# Folio 6.0 — Private ledger
+# Folio 6.1 — Private ledger
 
 ## Upgrade an existing installation
 1. Export an encrypted backup and finish synchronization in the current app.
@@ -11,7 +11,7 @@
 - **Accounts:** expandable groups, account detail, separate personal loans, merge/archive tools.
 - **Activity:** search, quick type filters, expandable advanced filters, compact transaction rows, edit/delete/split, select and bulk actions.
 - **Budget:** monthly limits and expandable categories; Trends shows expense, income and net-savings history, selected-month drill-down, CSV exports and cash movements.
-- **Invest:** account selector, holdings value and gains, value/performance history, holdings and individual asset detail, prices and targets. Coinbase High Yield remains a virtual view of SIRLOINUSDC; never counted twice.
+- **Invest:** account selector, holdings value and gains, value/performance history, holdings and individual asset detail, latest saved prices and targets. Coinbase High Yield remains a virtual view of SIRLOINUSDC; never counted twice.
 - **Settings:** appearance, sync, goals, health, categories, database checks, import/export, recovery.
 
 ## Financial conventions and limitations
@@ -26,3 +26,6 @@
 
 ## Technical structure
 `index.html` contains the shell, bundled React, and styling. `app.js` contains the existing ledger, validation, import and rendering code plus V6 views. `finance.js` is a standalone pure reporting module. `vault.js` and `sync.js` retain the existing data format and encryption code. `sw.js` manages the offline shell. This release does not rewrite the core ledger or require a database migration.
+
+## V6.1 asset prices
+The Asset prices screen displays only the most recent saved valuation per symbol (as of today), with its observation date. Historical observations remain in the vault, feed the unchanged chart and valuation engine, and can be downloaded as JSON. Tap a latest price to edit it. Manual refresh works from Asset prices as well as Investments. This is a presentation-only change with no ledger migration.
