@@ -1,3 +1,24 @@
+# Folio V9.0 — V6 Activity classification
+
+## Upgrade
+1. Back up the existing vault using the encrypted recovery export and finish synchronization. Update every device before editing new V6 data.
+2. Replace all application files at the same hosting URL (index.html, app.js, finance.js, v7.js, vault.js, sync.js, sw.js, manifest and icons). The V9.0 service worker refreshes the shell. Do not reset the live vault or publish a financial JSON file to your application repository.
+3. If the vault already contains V6, unlock normally. If it contains the exact reviewed V5 ledger, import `Folio_Reviewed_2026-12-07_v6_Complete_Classification.json` through More > Import & export, review the account mapping and import preview, and confirm. The importer checks prior transaction IDs, amounts, dates, accounts, audit records and prior category definitions before replacing classification fields, including the one approved description correction. It preserves existing workspace settings and account balances. A divergent or older ledger is rejected; do not reset it. Export a private backup for reconciliation instead. An empty separate vault also accepts V6.
+4. Check the V9.0 version label and the all-years Activity counts. Do not import V6 a second time just to upgrade the app.
+
+## Changes
+- V6 metadata (`activity_type`, `activity_category`, `activity_subcategory`) is the Activity source of truth. Three types; 18 categories; 69 subcategories. All, Income, Expenses, Other Movements and Loans tabs. Loans are a subset of Other Movements and display a single account filter without collapsing counterparty balances internally. Market observations remain outside Activity.
+- Category and subcategory filters are dependent on the tab. New and edited activities use the three required classification fields. Optional original expense detail for reimbursements remains optional. Transfers retain technical source/destination posting dates and trade operations retain asset units/prices. Historical cash-only investment entries do not create holdings merely by opening or saving their details.
+- Compact transaction rows, signed amounts, full detail, confirmation and guarded Undo retained. Bulk classification works for matching income or expense types; split expenses require complete classifications. Ambiguous legacy imports lacking a valid V6 classification are rejected. Existing legacy categorization rules remain stored but cannot be run in V6 until they support required subcategories. The pre-V6 screens remain usable until V6 data is loaded.
+- Budget and income reporting use the new classification: reimbursement reversals reduce reimbursements, and principal repayments are not expenses. Core ledger, vault, sync and locked Dashboard layout functions unchanged. No private dataset bundled.
+
+## Validation
+- `node tests/v90-classification.cjs <V5.json> <V6.json>`: all five tab counts, dependent filters, exact V5 upgrade, changed amount/audit rejection, retained settings and account balances; all passed.
+- `node tests/reconciliation.cjs <V6.json>`: all 14 checks passed; monthly/yearly wealth bridge, portable roundtrip, unchanged cash arithmetic.
+- `python tests/v90-browser.py <V6.json> <screenshots-directory>`: Chromium sample vault, widths 320/375/430, Activity, edit/add/undo, loans, Dashboard smoke checks. Actual iPhone, encrypted live-vault recovery and GitHub synchronization were not tested.
+
+---
+
 # Folio V8.5 — Vertical dashboard balances
 
 - Replaces four horizontal account balance tabs with independently expandable vertical rows. Totals are always visible and all groups start collapsed on entry to Dashboard; Back restores the previous expansion state.
@@ -194,3 +215,9 @@ Validation: `node tests/v88-treemap.cjs` checks area proportions, bounds, covera
 - Reimb. is a compact label for Reimbursement. Advanced filters and bulk editing are available behind Advanced filters. The shared release marker and cache URLs are bumped to 8.9.
 
 Validation: `node tests/v89-activity.cjs /path/to/reviewed-v3.json` confirms 57 loan movements, 18 underlying loan records grouped into one Activity option, and no changes to source records. `node tests/reconciliation.cjs /path/to/reviewed-v3.json` passes 14 checks including portable round trip, monthly and annual reconciliation. `python tests/v89-browser.py /path/to/reviewed-v3.json /path/to/screenshots` exercises the actual Chromium UI at 320/375/430px with synthetic data and a long note, loan creation, confirmation, edit, deletion and undo. `node tests/v88-treemap.cjs` passes. Earlier browser test scripts remain historical and use old labels/version markers; use the V8.9 browser harness for this screen. Actual iOS and live synchronization have not been independently tested.
+
+## V8.9.1 — Activity category filter correction
+
+The approved hierarchy in the V3/V4 database is authoritative for the Income and Expenses Activity tabs and ordinary transaction editor. Internal accounting inflows and outflows remain visible under All, with their original labels and transaction details. Existing technical records retain their current category when opened for editing. Reimbursements and loans remain separate. Fixed opening a new transaction editor when no classification metadata record exists. No migration, balance, ledger, Dashboard, investment, encryption or synchronization logic was changed. The version and service worker cache were advanced to 8.9.1.
+
+Validation: `node tests/v891-categories.cjs <V3.json> <V4.json>` verifies 642 income, 7,246 expense, 888 reimbursement and 57 loan activities on both databases, preserves all non-price records under All, and checks ordinary/editor categories. `node tests/reconciliation.cjs <V4.json>` verifies the full ledger and monthly/annual reconciliation. `python tests/v89-browser.py <V4.json> <screenshots-directory>` checks actual mobile-width rendering, loan flows, edit/delete/undo, and the corrected category filter and editor. Live iOS and synchronization have not been tested.
