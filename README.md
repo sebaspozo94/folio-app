@@ -1,3 +1,17 @@
+# Folio V8.3 — Dashboard and Activity
+
+## Current release (supersedes earlier navigation descriptions below)
+- Five direct destinations: Dashboard, Activity, Accounts, Investments, horizontal three-dot More.
+- Dashboard shows current net worth and a shared chart for net worth, lifetime cumulative classified income, and lifetime cumulative net expenses (reimbursements deducted). Range buttons select the displayed interval, not a new cumulative starting balance. Account tabs: Checking, Savings & HYSA (includes CDs), and Investments. Cards and other accounts remain in Accounts.
+- Activity opens with the current month/year, four transaction-type tabs, account/category/subcategory filters, and native month/year selectors. Month All means the entire selected year; All years shows the whole history. Market-price observations remain in Investments/Asset prices. Advanced filters, bulk edits, split expense and other existing tools remain available. Budget and analytics links preserve their exact date ranges.
+- Tap a compact transaction row for original description, details, Edit and Delete. Edit uses dependent categories/subcategories and an explicit Reimbursement UI type stored as an income record with a reimbursement category. Both edit and delete require confirmation. Undo uses the existing guarded in-session snapshot: it will refuse if an intervening save or sync changes the ledger, and is not persistent across app restarts.
+- Account detail keeps tabbed balance/gain charts, allocation, asset drill-down and direct View transactions. Investments retains daily/weekly comparisons, latest prices and advanced portfolio tools.
+- No data migration required from V8.2. Vault, sync.js, finance.js, v7.js unchanged. No personal data in the app archive.
+- Testing: `node tests/v83-dashboard.cjs /path/to/simplified-v3.json`; `python tests/v83-browser.py /path/to/simplified-v3.json /path/to/screenshots` (Playwright + Chromium). Also ran category-hierarchy.cjs, reconciliation.cjs (14 checks), navigation.cjs, account-groups.cjs, account-investments.cjs, account-gain-history.cjs, active-prices.cjs, transfer-dates.cjs, v8-performance.cjs, render-smoke.cjs, category-browser.py and v8-browser.py. Browser tests use sample data and a stub vault; actual iPhone and live GitHub synchronization not tested.
+
+---
+
+## Earlier release notes (historical)
 # Folio 7.5 — Compact navigation and collapsed accounts
 
 ## V7.1 update
