@@ -1,3 +1,15 @@
+# Folio V9.1 — Interactive Activity treemap
+
+- Adds an optional, initially collapsed Category Distribution card immediately before Transactions.
+- Category selector, treemap and legend share the same selection. Tap the selected category again or Clear selection to restore the full category list without resetting period or account filters. Other tiles remain visible but dimmed. The Loans tab distributes by loan subcategory.
+- All existing month, year, account, owner, activity type and advanced scope filters are respected. The category overview deliberately retains the full category context when a category or subcategory is selected. Rectangle areas reflect absolute monetary values, including trade fees where applicable, not transaction counts or net movement. In All, identically named categories are combined.
+- No database migration or reimport required for an existing V6 vault. Back up first, replace the application files at the existing hosting URL, reopen and verify V9.1. Update all devices. The app archive contains no private database.
+- Dashboard rendering, financial engine, encrypted vault and sync code are unchanged. Script URLs and service-worker cache version updated.
+- Chromium sample-vault regression tests passed at 320, 375 and 430 px: bidirectional category selection, legend, clear selection, month/year/account/owner filtering, loans, and existing editor/undo flows. V6 classification checks and all 14 financial reconciliation tests passed. Live iPhone and synchronization not tested.
+- New regression test: `python tests/v91-browser.py <V6.json> <screenshots-directory>`.
+
+---
+
 # Folio V9.0 — V6 Activity classification
 
 ## Upgrade
