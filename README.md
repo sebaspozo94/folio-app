@@ -102,3 +102,40 @@ Each investment account now includes a Gain / loss history card immediately afte
 No vault format or database changes. Replace the app files and check the V7.8 release marker. No reset or import needed. All 1,292 audited account-days matched the existing ledger; historical mode, range and slider interactions were tested in Chromium at mobile widths. iPhone and live synchronization were not independently tested.
 
 New regression test: `node tests/account-gain-history.cjs /path/to/Folio_V7_2_Full_Database.json`.
+
+## V8.0 — Simplified navigation
+
+- Four bottom navigation options: Balances, Invest, Activity, and an icon-only horizontal ellipsis for additional tools. The landing screen lists active accounts directly, while the optional Account management screen retains collapsed groups, archived accounts and management tools.
+- Balances and Invest both open individual account details in one tap. Investment account detail displays end-of-day account balance history, open asset allocation, lifetime realized/unrealized trading P/L and cumulative gain history. Account activity, edit actions and management are collapsed. Selecting an asset opens its account-specific market value and lifetime trading P/L histories plus recorded unit price and observation date/source. Closed positions and historical observations remain stored.
+- Invest compares 1-day and rolling 7-day trading P/L per account and in total, using saved market observations and the existing investment cash-flow engine, excluding separately recorded investment income. A star flags carried-forward prices at a comparison endpoint. These are not live returns. The account and asset cumulative charts use remaining average cost and realized trade gains. Asset transfers can shift lifetime cost-basis attribution between accounts; period comparisons adjust for transferred asset value.
+- Existing budget, cash flow, allocation targets, advanced analytics, prices, and settings are available through the extra tools or investment links. The encrypted vault, synchronization, finance and reconciliation modules are unchanged; no reset or reimport required. Deploy every application file, open online and confirm V8.0.
+- Mobile screenshots are from the actual V8 application running in Chromium with synthetic holdings and the Forest theme; not design mockups. Browser tests cover 320/375/390/430px widths, one-tap account/asset navigation, chart mode and range selection, and collapsed account groups. Automated ledger tests use the corrected December 8 database; the Coinbase correction test uses the original uncorrected database by design. Live iPhone/PWA caching, market APIs, and live synchronization not tested. Screenshots use a test vault adapter; no real personal financial data is included in the release.
+- Run `node tests/v8-performance.cjs /path/to/corrected-db.json` for the new calculations; `python tests/v8-browser.py /path/to/screenshots` for actual browser screenshots. For `transfer-dates.cjs`, pass the original uncorrected audited file.
+
+## V8.1 — Tabbed charts
+- Investment account History panel: Balance / Gain or loss. Allocation and holdings remain below the chart.
+- Asset History panel: Value / Gain or loss / Price. Latest saved quote and remaining cost basis stay in the asset summary.
+- Shared date range persists while changing chart type; gain type (total, realized, unrealized) remains selectable. Only one chart is mounted per history panel. Back/forward preserves tab selection; opening a new detail starts on its default chart.
+- Presentation-only release, with updated service worker and versioned script URLs. No database reset, migration or reimport. Deploy all app files and confirm V8.1.
+- Tested with Chromium at mobile widths 320, 375, 390 and 430px; `python tests/v8-browser.py /path/to/screenshots` captures the actual sample-data screens. Financial regression scripts passed with the corrected database; historical transfer correction test used its original baseline. Actual iPhone and live synchronization are not independently verified.
+
+## V8.2 — Simplified categories and subcategories
+
+Deploy all application files, including the updated service worker, and verify that the release label shows V8.2. Back up the encrypted vault before importing the reviewed simplified dataset. Update all devices first. The approved hierarchy is activated by importing `Folio_Reviewed_2026-12-07_v3_Simplified_Categories.json`. A full import is supported in an empty vault or over the exact reviewed V2 source dataset (migration verifies the original financial fields and audit records before applying the new classification). A different or locally modified ledger may require a separate empty vault; never delete the original vault just to bypass an import conflict. Do not deploy the JSON database alongside the website.
+
+- 11 expense categories, 5 income categories, 49 standard subcategories. Internal accounting labels and the reimbursement-to-expense convention remain distinct from operating income.
+- Budget and Trends use the actual approved categories, with expandable subcategory totals, net reimbursements, and precise transaction drill-down. Income breakdown uses the same hierarchy. Transactions support dependent category/subcategory fields and retain classification history on edits. Single-option subcategories are selected automatically. Uncertain historical subcategories stay unspecified rather than invented.
+- Old vaults remain supported. Approved category names in the new hierarchy are protected from ad hoc rename/delete/merge; a future reviewed migration can change them. Existing legacy budget limits are retained for review, not silently remapped. Ordinary category rules still apply; new subcategories can be assigned by editing a transaction.
+- Financial ledger, encryption and synchronization implementation retained. Full portable JSON export continues to preserve the metadata and taxonomy. CSV remains a transaction interchange format, not a lossless taxonomy/audit backup. Live iPhone and GitHub synchronization not tested.
+
+### V8.2 regression checks
+
+From the app folder, run:
+
+```
+node tests/reconciliation.cjs /path/to/Folio_Reviewed_2026-12-07_v3_Simplified_Categories.json
+node tests/category-hierarchy.cjs /path/to/Folio_Reviewed_2026-12-07_v2.json /path/to/Folio_Reviewed_2026-12-07_v3_Simplified_Categories.json
+python tests/category-browser.py /path/to/Folio_Reviewed_2026-12-07_v3_Simplified_Categories.json
+```
+
+The last command uses Playwright and Chromium with a synthetic ledger; the reviewed database itself is not included in the app package. Confirmed 11,202 transactions and 36 accounts survive the import; the V2 and V3 ledger outputs are identical as of 2026-12-09. Unspecified classifications are not financial reconciliation errors.
