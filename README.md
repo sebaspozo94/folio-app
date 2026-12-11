@@ -1,3 +1,16 @@
+# Folio V8.5 — Vertical dashboard balances
+
+- Replaces four horizontal account balance tabs with independently expandable vertical rows. Totals are always visible and all groups start collapsed on entry to Dashboard; Back restores the previous expansion state.
+- Direct account drill-down, owner filtering, chart tabs, navigation and financial engine unchanged. No database migration.
+- Browser regression (sample data, stub vault): 320/375/430 px, expansion/collapse, independent group state, account details, Activity and Undo. Owner, cumulative dashboard and navigation checks passed. Live iPhone and sync not tested.
+
+# Folio V8.4 — Credit cards and owner filters
+
+- Dashboard adds a Credit cards tab with signed balances, combined total and direct account detail. Other Dashboard and Activity features unchanged.
+- Owner filter is populated from actual non-loan accounts. Joint and Unassigned do not appear in everyday views unless ordinary accounts have those owners; loan-only owners remain available in Loans and all historical records remain in All owners. No owner assignments or ledger records are changed.
+- Versioned service worker and scripts refreshed to V8.4. No database migration needed.
+- Tests passed: `node tests/v84-owners.cjs <reviewed-v3.json>`, `node tests/v83-dashboard.cjs <reviewed-v3.json>`, navigation, reconciliation and `python tests/v83-browser.py <reviewed-v3.json> <screenshots-dir>` (including credit-card detail and owner options, 320/375/430 px). Browser uses sample data; live iPhone and synchronization not tested.
+
 # Folio V8.3 — Dashboard and Activity
 
 ## Current release (supersedes earlier navigation descriptions below)
@@ -153,3 +166,9 @@ python tests/category-browser.py /path/to/Folio_Reviewed_2026-12-07_v3_Simplifie
 ```
 
 The last command uses Playwright and Chromium with a synthetic ledger; the reviewed database itself is not included in the app package. Confirmed 11,202 transactions and 36 accounts survive the import; the V2 and V3 ledger outputs are identical as of 2026-12-09. Unspecified classifications are not financial reconciliation errors.
+
+## V8.6 — Optional balance distribution
+
+Dashboard adds a collapsed Distribution card directly below Account balances. It opens two separate account-level wheels: positive balances and negative balances. Both use current signed display-ledger balances and the existing household owner filter, including the split Coinbase display accounts. All nonzero accounts are included, even archived accounts or loan accounts with a remaining balance; transfer clearing is excluded because it is not an account. Negative proportions use magnitudes, with signed amounts displayed. Each legend row opens its account or loan detail. Zero balances are excluded, and empty groups are handled explicitly. Returning to Dashboard collapses the panel by default; back navigation can restore its previous state. No financial data, vault or synchronization changes.
+
+Validation: `node tests/v86-distribution.cjs /path/to/reviewed-v3.json` checks signed totals, all accounts, proportions, owner scope, archived accounts, loans and empty groups. `python tests/v86-browser.py /path/to/reviewed-v3.json /path/to/screenshots` tests the actual UI in Chromium at 320, 375 and 430px with synthetic account balances. All 14 reconciliation tests and navigation checks pass. iPhone/Safari, live sync and deployment caching are not independently tested. Deploy all application files together and confirm V8.6; no reimport or reset is required.
