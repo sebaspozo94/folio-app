@@ -295,3 +295,9 @@ Built from V10.2. Replace the application files as a set; do not reimport your l
 - Dashboard content and the finalized Activity layout are preserved; the shared header, contextual linked date filtering and transaction-detail return arrow are the only navigation-related exceptions.
 
 Validation: `node tests/v103-account-analysis.cjs <master.json>` checks 200 account/date/kind scopes against Activity and confirms category/subcategory totals and unchanged data. `python tests/v103-browser.py <master.json>` checks all four date combinations, the linked drill, fixed header, transaction-detail return, multi-step history, restored filters/scroll/account expansion and 16 width/theme combinations. Existing V10.2 earnings attribution, V10.1 group layout and Activity date-header regression tests also passed. Actual iPhone PWA and live GitHub synchronization have not been tested.
+
+## V10.4 — Bidirectional navigation and account chart selection
+
+- Fixed header: Back on the left, Forward on the right. Forward restores pages after Back; navigating to a new page clears the forward branch.
+- Account income/expense treemaps and legends now highlight locally, with independent selections, tap again to clear, and no route change. Date or classification changes clear the selection. Back/Forward restores selections with other account state.
+- View transactions remains the explicit link to Activity. Dashboard and Activity content, earnings attribution, ledger data, storage and sync are unchanged.
