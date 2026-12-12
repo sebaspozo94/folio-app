@@ -1,3 +1,15 @@
+# V10.2 — Earnings source attribution
+
+Based on V10.1. Dashboard and Activity presentation unchanged. No replacement dataset needed. Existing encrypted vault and schema version retained; on unlock, save and sync, the app adds optional `earningsSourceAccount`, `earningsKind` and `earningsAttribution` metadata to confirmed income transactions. This migration is idempotent and never rewrites amounts, dates, account postings, transfers, positions or classification metadata. A virtual Lending source points to the underlying Coinbase account. Portable JSON exports map source account identifiers to names and remap on import. Explicit reviewed attribution is supported in JSON; no new Activity form controls. Back up your vault before deploying and update all devices to V10.2. Existing sync conflict protection remains enabled; no remote sync was performed in testing.
+
+Recognized earnings: bank/broker interest, brokerage dividends, explicit Coinbase staking income, and explicit Coinbase lending reward descriptions. Promotions, generic rewards and untracked settlements are not treated as investment growth. Reinvested distributions are counted once as income; reinvestment itself is not earnings. Lending detail separates vault yield and distributed rewards. Investment gain history remains the existing trading-only history; the account-list lifetime net growth adds attributed income. Archived account interest is attributed but excluded from active group totals.
+
+December 12 master audit: 92 interest receipts $258.22 (including closed/other accounts), 42 dividends $27.33, 135 staking receipts $19.51, 39 lending rewards $29.43. Total 308 records. All staking receipts have matched in-kind acquisitions. Lending net growth $53.27 ($23.84 estimated vault yield + $29.43 distributed rewards); active savings growth $291.39, active investment growth -$511.39. Three generic Coinbase reward receipts $0.88 remain unassigned. Existing price/rounding limitations remain. The master JSON file itself has not been modified.
+
+Tests: `node tests/v102-earnings.cjs /path/to/master.json`, `node tests/v101-growth.cjs`, `node tests/v101-accounts.cjs /path/to/master.json`, `python tests/v101-accounts-browser.py`, `python tests/activity-date-headers.py /path/to/master.json /tmp/activity.png`. Real-device and live GitHub sync tests pending.
+
+---
+
 # V10.1 — Accounts net growth
 
 Approved account list: collapsed by default, dashboard group balances retained, closed accounts under Other accounts. Savings/HYSA and Investments show lifetime growth below balance, both group and individual rows. Savings = recorded interest or estimated vault yield. Investments = average-cost realized and unrealized gains (trade fees already included) + classified cash dividends − separately recorded financial fees. Separately paid rewards, taxes, untracked investment settlements and deposits/withdrawals/transfers are excluded. Group growth is the sum of displayed individual growth; archived accounts are excluded. Last recorded quotes may be stale. No changes to ledger, Dashboard or Activity.
