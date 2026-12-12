@@ -1,3 +1,7 @@
+# V10.1 — Accounts net growth
+
+Approved account list: collapsed by default, dashboard group balances retained, closed accounts under Other accounts. Savings/HYSA and Investments show lifetime growth below balance, both group and individual rows. Savings = recorded interest or estimated vault yield. Investments = average-cost realized and unrealized gains (trade fees already included) + classified cash dividends − separately recorded financial fees. Separately paid rewards, taxes, untracked investment settlements and deposits/withdrawals/transfers are excluded. Group growth is the sum of displayed individual growth; archived accounts are excluded. Last recorded quotes may be stale. No changes to ledger, Dashboard or Activity.
+
 # V10.0 — Account groups
 
 - Based on V9.3.2. Dashboard and Activity are locked.
