@@ -1,3 +1,7 @@
+# V9.3.1 — Compact Activity date headers
+
+Based on V9.3, not V9.4. Only Activity date headings have been restyled: flat neutral background, normal text color, compact calendar icon. Transaction rows, Dashboard, ledger, vault, import/export and sync are unchanged. Deploy to the same site/origin to retain the existing vault; no dataset reimport is required. Service-worker cache version bumped to load the new assets.
+
 # Folio V9.1 — Interactive Activity treemap
 
 - Adds an optional, initially collapsed Category Distribution card immediately before Transactions.
