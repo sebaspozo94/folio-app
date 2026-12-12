@@ -1,3 +1,7 @@
+# V9.3.2 — Activity filter simplification
+
+For the current classified master dataset, Activity has four tabs: All, Income, Expenses, Other Movements. Loans remain under Other Movements → Category: Loans, with loan subcategory filtering, Record loan, and loan treemap preserved. Legacy datasets without the current hierarchy retain their legacy navigation. No changes to data schema, Dashboard, or date headers.
+
 # V9.3.1 — Compact Activity date headers
 
 Based on V9.3, not V9.4. Only Activity date headings have been restyled: flat neutral background, normal text color, compact calendar icon. Transaction rows, Dashboard, ledger, vault, import/export and sync are unchanged. Deploy to the same site/origin to retain the existing vault; no dataset reimport is required. Service-worker cache version bumped to load the new assets.
