@@ -1,3 +1,10 @@
+# V10.0 — Account groups
+
+- Based on V9.3.2. Dashboard and Activity are locked.
+- Accounts uses Checking, Savings & HYSA, Credit cards, Investments, and Other accounts; the first four match the Dashboard Account balances groups. All groups remain collapsed by default.
+- Archived non-loan accounts appear only in Other accounts, labeled Closed / historical; active miscellaneous accounts remain in that group. Personal loans stay in the separate Loans & receivables section. The archived visibility toggle is no longer needed.
+- No changes to transaction data, valuations, sync, encryption, or account detail functionality. Replace app files only; no dataset import required.
+
 # V9.3.2 — Activity filter simplification
 
 For the current classified master dataset, Activity has four tabs: All, Income, Expenses, Other Movements. Loans remain under Other Movements → Category: Loans, with loan subcategory filtering, Record loan, and loan treemap preserved. Legacy datasets without the current hierarchy retain their legacy navigation. No changes to data schema, Dashboard, or date headers.
