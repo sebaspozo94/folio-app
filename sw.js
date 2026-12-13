@@ -1,5 +1,12 @@
-const CACHE='folio-private-ledger-v10-11';
-const ASSETS=['./','./index.html','./app.js?v=10.11','./finance.js?v=10.11','./v7.js?v=10.11','./vault.js?v=10.11','./sync.js?v=10.11','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-192-v514.png','./icon-512-v514.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(x=>new Request(x,{cache:'reload'})))).then(()=>self.skipWaiting())));
+// Only static application assets are cached. The encrypted vault lives in IndexedDB.
+const CACHE='folio-private-ledger-v10-12';
+const ASSETS=['./index.html','./app.js?v=10.12','./finance.js?v=10.12','./v7.js?v=10.12','./vault.js?v=10.12','./sync.js?v=10.12','./manifest.webmanifest?v=10.12','./icon-192.png','./icon-512.png'];
+const STATIC=new Set(ASSETS.map(x=>new URL(x,self.registration.scope).href));
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(x=>new Request(new URL(x,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('folio-private-ledger-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{const url=new URL(e.request.url);if(e.request.method!=='GET'||url.origin!==self.location.origin||!url.href.startsWith(self.registration.scope))return;e.respondWith(caches.open(CACHE).then(async c=>{if(e.request.mode==='navigate'){try{const r=await fetch(e.request,{cache:'no-cache'});if(r.ok)return r;}catch{}return (await c.match('./index.html'))||Response.error();}return (await c.match(e.request))||fetch(e.request,{cache:'no-cache'});}));});
+self.addEventListener('fetch',e=>{const url=new URL(e.request.url);if(e.request.method!=='GET'||url.origin!==self.location.origin||!url.href.startsWith(self.registration.scope))return;
+ if(e.request.mode==='navigate'){e.respondWith((async()=>{try{const r=await fetch(e.request,{cache:'no-store'});if(r.ok)return r;}catch{}const c=await caches.open(CACHE);return (await c.match(new URL('./index.html',self.registration.scope)))||Response.error();})());return;}
+ if(STATIC.has(url.href)){e.respondWith(caches.open(CACHE).then(async c=>(await c.match(e.request))||fetch(e.request,{cache:'no-store'})));return;}
+ // Never fall back to a different version of a script. Unrecognized requests go to the network.
+ e.respondWith(fetch(e.request,{cache:'no-store'}));
+});
