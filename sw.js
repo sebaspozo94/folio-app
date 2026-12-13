@@ -1,6 +1,6 @@
 // Only static application assets are cached. The encrypted vault lives in IndexedDB.
-const CACHE='folio-private-ledger-v10-12';
-const ASSETS=['./index.html','./app.js?v=10.12','./finance.js?v=10.12','./v7.js?v=10.12','./vault.js?v=10.12','./sync.js?v=10.12','./manifest.webmanifest?v=10.12','./icon-192.png','./icon-512.png'];
+const CACHE='folio-private-ledger-v10-13';
+const ASSETS=['./index.html','./app.js?v=10.13','./finance.js?v=10.13','./v7.js?v=10.13','./vault.js?v=10.13','./sync.js?v=10.13','./manifest.webmanifest?v=10.13','./icon-192.png','./icon-512.png'];
 const STATIC=new Set(ASSETS.map(x=>new URL(x,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(x=>new Request(new URL(x,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('folio-private-ledger-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

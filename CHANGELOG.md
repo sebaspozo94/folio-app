@@ -1,3 +1,10 @@
+# V10.13 — Dashboard growth correction
+
+- Restore savings earnings and investment profit instead of account balance change. Apply the selected YTD/lifetime period consistently.
+- Checking and credit card groups and rows show balances only.
+- Shorten YTD labels; retain all prior chart, account lifecycle, reconciliation and update improvements.
+- Update version labels and worker cache version. No data migration.
+
 # Folio changelog
 
 ## V10.12 — clean deployment and update fix
