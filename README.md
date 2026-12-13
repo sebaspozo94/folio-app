@@ -322,3 +322,6 @@ Validation: `node tests/v105-funding.cjs <master-json>` (master ledger and JSON 
 
 ## V10.9
 See [RELEASE_V10.9.md](RELEASE_V10.9.md) for the quiet header, earnings-source reporting fix, verification, and update instructions.
+
+## V10.10
+Account creation now lives in Advanced account settings. Appearance has a device-local Treemap / Pie (donut) switch for all existing interactive treemaps and account holdings. See RELEASE_V10.10.md for scope, installation, and tests.
