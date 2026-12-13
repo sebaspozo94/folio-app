@@ -325,3 +325,6 @@ See [RELEASE_V10.9.md](RELEASE_V10.9.md) for the quiet header, earnings-source r
 
 ## V10.10
 Account creation now lives in Advanced account settings. Appearance has a device-local Treemap / Pie (donut) switch for all existing interactive treemaps and account holdings. See RELEASE_V10.10.md for scope, installation, and tests.
+
+## V10.11
+See [release notes](RELEASE_V10.11.md) for Dashboard selection, shared growth period, account status, reconciliation and price freshness.
